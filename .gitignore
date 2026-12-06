@@ -1,0 +1,65 @@
+# Windows / macOS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# .NET / WPF
+**/bin/
+**/obj/
+**/TestResults/
+**/artifacts/
+**/publish/
+**/packages/
+*.cache
+*.pdb
+*.mdb
+*.log
+*.trx
+*.coverage
+*.coveragexml
+project.lock.json
+*.sln
+
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+**/tmp/
+__debug_bin*
+coverage.out
+
+# 环境变量与敏感配置
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# 日志、临时文件和数据库
+logs/
+*.log
+*.tmp
+*.temp
+*.swp
+*.bak
+*.db
+*.sqlite
+*.sqlite3
+
+# 备份和压缩包
+*.zip
+*.rar
+*.7z
+*~
