@@ -1,0 +1,46 @@
+<UserControl x:Class="myclient.Views.HomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:rxui="http://reactiveui.net"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:vm="clr-namespace:myclient.ViewModels"
+             xmlns:local="clr-namespace:myclient.Views.Components">
+    <Grid Background="#F3F5F4">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="64"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="36"/>
+        </Grid.RowDefinitions>
+        <local:HeaderBar Grid.Row="0" PageTitle="首页"/>
+
+        <StackPanel Grid.Row="1"
+                    Margin="48,42"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top">
+            <TextBlock FontSize="26"
+                       FontWeight="SemiBold"
+                       Foreground="#1F2928">
+                <Run Text="欢迎，"/>
+                <Run Text="{Binding UserName}"/>
+            </TextBlock>
+
+            <TextBlock Margin="0,10,0,24"
+                       Text="欢迎使用工业生产监控与质量管理平台"
+                       FontSize="15"
+                       Foreground="#596563"/>
+
+            <StackPanel Orientation="Horizontal">
+                <Button Content="用户登录"
+                        MinWidth="120"
+                        Padding="18,10"
+                        Margin="0,0,12,0"
+                        Command="{Binding OpenLoginCommand}"/>
+
+                <Button Content="用户注册"
+                        MinWidth="120"
+                        Padding="18,10"
+                        Command="{Binding OpenRegisterCommand}"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>
