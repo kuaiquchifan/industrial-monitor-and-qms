@@ -1,0 +1,420 @@
+<UserControl x:Class="myclient.Views.Modules.ProductQualityMgmView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#F3F5F4">
+
+    <UserControl.Resources>
+        <Style x:Key="QualityCard" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E2E8E6"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="18"/>
+        </Style>
+
+        <Style x:Key="QualityValue" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="25"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,10,0,0"/>
+            <Setter Property="Foreground" Value="#243633"/>
+        </Style>
+
+        <Style x:Key="QualityLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#70807C"/>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+
+        <StackPanel Margin="24">
+            <TextBlock Text="质量管理"
+                       FontSize="26"
+                       FontWeight="SemiBold"
+                       Foreground="#243633"/>
+
+            <TextBlock Text="产品检测、质量记录与缺陷统计"
+                       Margin="0,8,0,22"
+                       Foreground="#70807C"/>
+
+            <!-- 顶部质量指标卡片 -->
+            <UniformGrid Rows="2"
+                         Columns="4"
+                         Margin="0,0,0,20">
+
+                <Border Style="{StaticResource QualityCard}"
+                        Margin="0,0,12,12">
+                    <StackPanel>
+                        <TextBlock Text="检测产品总数"
+                                   Style="{StaticResource QualityLabel}"/>
+                        <TextBlock Text="{Binding InspectedQuantity,
+                                                  StringFormat={}{0:N0} 件}"
+                                   Style="{StaticResource QualityValue}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource QualityCard}"
+                        Margin="0,0,12,12">
+                    <StackPanel>
+                        <TextBlock Text="合格产品数量"
+                                   Style="{StaticResource QualityLabel}"/>
+                        <TextBlock Text="{Binding PassedQuantity,
+                                                  StringFormat={}{0:N0} 件}"
+                                   Style="{StaticResource QualityValue}"
+                                   Foreground="#218868"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource QualityCard}"
+                        Margin="0,0,12,12">
+                    <StackPanel>
+                        <TextBlock Text="不合格产品数量"
+                                   Style="{StaticResource QualityLabel}"/>
+                        <TextBlock Text="{Binding FailedQuantity,
+                                                  StringFormat={}{0:N0} 件}"
+                                   Style="{StaticResource QualityValue}"
+                                   Foreground="#D76B5D"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource QualityCard}"
+                        Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="产品合格率"
+                                   Style="{StaticResource QualityLabel}"/>
+                        <TextBlock Text="{Binding PassRate,
+                                                  StringFormat={}{0:F2}%}"
+                                   Style="{StaticResource QualityValue}"
+                                   Foreground="#218868"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource QualityCard}"
+                        Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="不良率"
+                                   Style="{StaticResource QualityLabel}"/>
+                        <TextBlock Text="{Binding DefectRate,
+                                                  StringFormat={}{0:F2}%}"
+                                   Style="{StaticResource QualityValue}"
+                                   Foreground="#D76B5D"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource QualityCard}"
+                        Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="一次合格率（FPY）"
+                                   Style="{StaticResource QualityLabel}"/>
+                        <TextBlock Text="{Binding FirstPassYield,
+                                                  StringFormat={}{0:F2}%}"
+                                   Style="{StaticResource QualityValue}"
+                                   Foreground="#3586C4"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource QualityCard}"
+                        Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="返工率"
+                                   Style="{StaticResource QualityLabel}"/>
+                        <TextBlock Text="{Binding ReworkRate,
+                                                  StringFormat={}{0:F2}%}"
+                                   Style="{StaticResource QualityValue}"
+                                   Foreground="#E6A23C"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource QualityCard}">
+                    <StackPanel>
+                        <TextBlock Text="报废率"
+                                   Style="{StaticResource QualityLabel}"/>
+                        <TextBlock Text="{Binding ScrapRate,
+                                                  StringFormat={}{0:F2}%}"
+                                   Style="{StaticResource QualityValue}"
+                                   Foreground="#C75C4A"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- 检测进度 -->
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource QualityCard}">
+                    <StackPanel>
+                        <TextBlock Text="待检产品"
+                                   Foreground="#70807C"/>
+                        <TextBlock Text="{Binding PendingInspection}"
+                                   Style="{StaticResource QualityValue}"
+                                   Foreground="#E6A23C"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource QualityCard}">
+                    <StackPanel>
+                        <TextBlock Text="正在检测"
+                                   Foreground="#70807C"/>
+                        <TextBlock Text="{Binding InspectingQuantity}"
+                                   Style="{StaticResource QualityValue}"
+                                   Foreground="#3586C4"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource QualityCard}">
+                    <StackPanel>
+                        <TextBlock Text="已完成检测"
+                                   Foreground="#70807C"/>
+                        <TextBlock Text="{Binding CompletedInspection}"
+                                   Style="{StaticResource QualityValue}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="3"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource QualityCard}">
+                    <StackPanel>
+                        <TextBlock Text="检测合格"
+                                   Foreground="#70807C"/>
+                        <TextBlock Text="{Binding InspectionPassedQuantity}"
+                                   Style="{StaticResource QualityValue}"
+                                   Foreground="#218868"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="4"
+                        Style="{StaticResource QualityCard}">
+                    <StackPanel>
+                        <TextBlock Text="检测不合格"
+                                   Foreground="#70807C"/>
+                        <TextBlock Text="{Binding InspectionFailedQuantity}"
+                                   Style="{StaticResource QualityValue}"
+                                   Foreground="#D76B5D"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- 图表区域 -->
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource QualityCard}">
+                    <StackPanel>
+                        <TextBlock Text="近七日产品合格率"
+                                   FontSize="17"
+                                   FontWeight="SemiBold"/>
+
+                        <ItemsControl ItemsSource="{Binding QualityTrend}"
+                                      Margin="0,20,0,0">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Rows="1"
+                                                 Columns="7"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="5,0">
+                                        <Grid Height="160">
+                                            <Border Background="#F2F5F4"
+                                                    CornerRadius="5"/>
+
+                                            <Border Width="28"
+                                                    Height="{Binding ChartHeight,
+                                                                     Mode=OneWay}"
+                                                    VerticalAlignment="Bottom"
+                                                    HorizontalAlignment="Center"
+                                                    Background="#54A58F"
+                                                    CornerRadius="5,5,0,0"/>
+
+                                            <TextBlock Text="{Binding PassRate,
+                                                                      StringFormat={}{0:F1}%}"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Bottom"
+                                                       Margin="0,0,0,7"
+                                                       FontSize="10"
+                                                       Foreground="White"/>
+                                        </Grid>
+
+                                        <TextBlock Text="{Binding Date}"
+                                                   HorizontalAlignment="Center"
+                                                   Margin="0,8,0,0"
+                                                   Foreground="#70807C"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1"
+                        Margin="10,0,0,0"
+                        Style="{StaticResource QualityCard}">
+                    <StackPanel>
+                        <TextBlock Text="缺陷类型统计"
+                                   FontSize="17"
+                                   FontWeight="SemiBold"
+                                   Margin="0,0,0,18"/>
+
+                        <ItemsControl ItemsSource="{Binding DefectStatistics}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,0,15">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="90"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="50"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock Grid.Column="0"
+                                                   Text="{Binding DefectType}"
+                                                   VerticalAlignment="Center"
+                                                   Foreground="#465753"/>
+
+                                        <Border Grid.Column="1"
+                                                Height="14"
+                                                VerticalAlignment="Center"
+                                                Background="#EDF2F0"
+                                                CornerRadius="7">
+                                            <Border Width="{Binding ChartWidth,
+                                                                    Mode=OneWay}"
+                                                    Height="14"
+                                                    HorizontalAlignment="Left"
+                                                    Background="{Binding Color}"
+                                                    CornerRadius="7"/>
+                                        </Border>
+
+                                        <TextBlock Grid.Column="2"
+                                                   Text="{Binding Quantity}"
+                                                   HorizontalAlignment="Right"
+                                                   VerticalAlignment="Center"
+                                                   FontWeight="SemiBold"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- 产品检测记录 -->
+            <Border Style="{DynamicResource PanelCard}"
+                    Margin="0,0,0,20"
+                    HorizontalAlignment="Stretch">
+
+                <StackPanel HorizontalAlignment="Stretch">
+                    <TextBlock Text="产品检测"
+                               FontSize="17"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,16"/>
+
+                    <DataGrid ItemsSource="{Binding InspectionRecords}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              HeadersVisibility="Column"
+                              ColumnWidth="*"
+                              HorizontalAlignment="Stretch"
+                              HorizontalScrollBarVisibility="Auto">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="检测编号"
+                                                Binding="{Binding InspectionId}"
+                                                MinWidth="140"/>
+                            <DataGridTextColumn Header="产品名称"
+                                                Binding="{Binding ProductName}"
+                                                MinWidth="140"/>
+                            <DataGridTextColumn Header="工单编号"
+                                                Binding="{Binding WorkOrderNo}"
+                                                MinWidth="110"/>
+                            <DataGridTextColumn Header="产品批次"
+                                                Binding="{Binding BatchNo}"
+                                                MinWidth="120"/>
+                            <DataGridTextColumn Header="检测项目"
+                                                Binding="{Binding InspectionItems}"
+                                                MinWidth="160"/>
+                            <DataGridTextColumn Header="检测标准"
+                                                Binding="{Binding InspectionStandard}"
+                                                MinWidth="240"/>
+                            <DataGridTextColumn Header="检测设备"
+                                                Binding="{Binding InspectionEquipment}"
+                                                MinWidth="180"/>
+                            <DataGridTextColumn Header="检测人员"
+                                                Binding="{Binding Inspector}"
+                                                MinWidth="90"/>
+                            <DataGridTextColumn Header="检测时间"
+                                                Binding="{Binding InspectionTime,
+                                                                  StringFormat=yyyy-MM-dd HH:mm}"
+                                                MinWidth="150"/>
+                            <DataGridTextColumn Header="检测结果"
+                                                Binding="{Binding Result}"
+                                                MinWidth="90"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+            <!-- 质量记录 -->
+            <Border Style="{DynamicResource PanelCard}"
+                    HorizontalAlignment="Stretch">
+
+                <StackPanel HorizontalAlignment="Stretch">
+                    <TextBlock Text="质量记录"
+                               FontSize="17"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,16"/>
+
+                    <DataGrid ItemsSource="{Binding QualityRecords}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              HeadersVisibility="Column"
+                              ColumnWidth="*"
+                              HorizontalAlignment="Stretch"
+                              HorizontalScrollBarVisibility="Auto">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="质量记录编号"
+                                                Binding="{Binding RecordId}"/>
+                            <DataGridTextColumn Header="产品名称"
+                                                Binding="{Binding ProductName}"/>
+                            <DataGridTextColumn Header="产品批次"
+                                                Binding="{Binding BatchNo}"/>
+                            <DataGridTextColumn Header="抽检数量"
+                                                Binding="{Binding SampleQuantity}"/>
+                            <DataGridTextColumn Header="合格数量"
+                                                Binding="{Binding PassedQuantity}"/>
+                            <DataGridTextColumn Header="不合格数量"
+                                                Binding="{Binding FailedQuantity}"/>
+                            <DataGridTextColumn Header="合格率"
+                                                Binding="{Binding PassRate,
+                                                                  StringFormat={}{0:F1}%}"/>
+                            <DataGridTextColumn Header="处理状态"
+                                                Binding="{Binding Disposition}"/>
+                            <DataGridTextColumn Header="检验员"
+                                                Binding="{Binding Inspector}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
