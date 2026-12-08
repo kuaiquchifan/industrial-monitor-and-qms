@@ -1,0 +1,441 @@
+<UserControl x:Class="myclient.Views.Modules.RealtimeMonitorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#F3F5F4">
+
+    <UserControl.Resources>
+        <Style x:Key="MonitorCard" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E2E8E6"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="18"/>
+        </Style>
+
+        <Style x:Key="MonitorDataGrid" TargetType="DataGrid">
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="CanUserDeleteRows" Value="False"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#E8EEEC"/>
+            <Setter Property="RowHeight" Value="42"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+
+        <StackPanel Margin="24">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+                    <TextBlock Text="实时监控和数据采集"
+                               FontSize="26"
+                               FontWeight="SemiBold"
+                               Foreground="#243633"/>
+
+                    <TextBlock Text="设备运行参数实时刷新与异常告警监控"
+                               Margin="0,8,0,0"
+                               Foreground="#70807C"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Right">
+
+                    <TextBlock Text="● 数据每 2 秒刷新"
+                               Foreground="#218868"
+                               FontWeight="SemiBold"/>
+
+                    <TextBlock Text="{Binding LastUpdatedTime,
+                                            Mode=OneWay,
+                                            StringFormat=最后更新：HH:mm:ss}"
+                            Margin="0,6,0,0"
+                            Foreground="#70807C"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- 顶部整体情况卡片 -->
+            <Grid Margin="0,22,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0"
+                        Margin="0,0,12,0"
+                        Style="{StaticResource MonitorCard}">
+                    <StackPanel>
+                        <TextBlock Text="在线设备"
+                                   Foreground="#70807C"/>
+
+                        <TextBlock Margin="0,12,0,0"
+                                   FontSize="28"
+                                   FontWeight="SemiBold"
+                                   Foreground="#218868">
+                            <Run Text="{Binding OnlineEquipment, Mode=OneWay}"/>
+                            <Run Text=" / "/>
+                            <Run Text="{Binding TotalEquipment, Mode=OneWay}"/>
+                        </TextBlock>
+
+                        <TextBlock Text="当前联网设备数量"
+                                   FontSize="12"
+                                   Margin="0,7,0,0"
+                                   Foreground="#95A29F"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1"
+                        Margin="0,0,12,0"
+                        Style="{StaticResource MonitorCard}">
+                    <StackPanel>
+                        <TextBlock Text="异常设备"
+                                   Foreground="#70807C"/>
+
+                        <TextBlock Text="{Binding AlarmEquipment,
+                                                  StringFormat={}{0} 台}"
+                                   Margin="0,12,0,0"
+                                   FontSize="28"
+                                   FontWeight="SemiBold"
+                                   Foreground="#D76B5D"/>
+
+                        <TextBlock Text="需要关注的设备"
+                                   FontSize="12"
+                                   Margin="0,7,0,0"
+                                   Foreground="#D76B5D"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2"
+                        Margin="0,0,12,0"
+                        Style="{StaticResource MonitorCard}">
+                    <StackPanel>
+                        <TextBlock Text="平均设备负载"
+                                   Foreground="#70807C"/>
+
+                        <TextBlock Text="{Binding AverageLoad,
+                                                  StringFormat={}{0:F1}%}"
+                                   Margin="0,12,0,0"
+                                   FontSize="28"
+                                   FontWeight="SemiBold"
+                                   Foreground="#3586C4"/>
+
+                        <TextBlock Text="运行中设备平均值"
+                                   FontSize="12"
+                                   Margin="0,7,0,0"
+                                   Foreground="#95A29F"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="3"
+                        Style="{StaticResource MonitorCard}">
+                    <StackPanel>
+                        <TextBlock Text="平均设备温度"
+                                   Foreground="#70807C"/>
+
+                        <TextBlock Text="{Binding AverageTemperature,
+                                                  StringFormat={}{0:F1}℃}"
+                                   Margin="0,12,0,0"
+                                   FontSize="28"
+                                   FontWeight="SemiBold"
+                                   Foreground="#D89026"/>
+
+                        <TextBlock Text="高温警戒值 80℃"
+                                   FontSize="12"
+                                   Margin="0,7,0,0"
+                                   Foreground="#95A29F"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- 图表区域 -->
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- 温度图表 -->
+                <Border Grid.Column="0"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource MonitorCard}">
+                    <StackPanel>
+                        <TextBlock Text="设备实时温度"
+                                   FontSize="17"
+                                   FontWeight="SemiBold"/>
+
+                        <TextBlock Text="单位：℃，警戒值：80℃"
+                                   Margin="0,6,0,18"
+                                   Foreground="#70807C"/>
+
+                        <ItemsControl ItemsSource="{Binding EquipmentData}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Rows="1"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="5,0">
+                                        <Grid Height="160">
+                                            <Border Background="#F2F5F4"
+                                                    CornerRadius="5"/>
+
+                                            <Border Width="30"
+                                                    Height="{Binding TemperatureBarHeight}"
+                                                    VerticalAlignment="Bottom"
+                                                    HorizontalAlignment="Center"
+                                                    Background="#E6A23C"
+                                                    CornerRadius="5,5,0,0"/>
+
+                                            <TextBlock
+                                                Text="{Binding Temperature,
+                                                       StringFormat={}{0:F1}}"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Bottom"
+                                                Margin="0,0,0,7"
+                                                Foreground="White"
+                                                FontWeight="SemiBold"/>
+                                        </Grid>
+
+                                        <TextBlock Text="{Binding EquipmentId}"
+                                                   HorizontalAlignment="Center"
+                                                   Margin="0,8,0,0"
+                                                   FontSize="11"
+                                                   Foreground="#70807C"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- 负载图表 -->
+                <Border Grid.Column="1"
+                        Margin="10,0,0,0"
+                        Style="{StaticResource MonitorCard}">
+                    <StackPanel>
+                        <TextBlock Text="设备实时负载"
+                                   FontSize="17"
+                                   FontWeight="SemiBold"/>
+
+                        <TextBlock Text="单位：%，建议负载不超过 90%"
+                                   Margin="0,6,0,18"
+                                   Foreground="#70807C"/>
+
+                        <ItemsControl ItemsSource="{Binding EquipmentData}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Rows="1"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="5,0">
+                                        <Grid Height="160">
+                                            <Border Background="#F2F5F4"
+                                                    CornerRadius="5"/>
+
+                                            <Border Width="30"
+                                                    Height="{Binding LoadBarHeight}"
+                                                    VerticalAlignment="Bottom"
+                                                    HorizontalAlignment="Center"
+                                                    Background="#4EAA91"
+                                                    CornerRadius="5,5,0,0"/>
+
+                                            <TextBlock Text="{Binding Load,
+                                                              StringFormat={}{0:F1}%}"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Bottom"
+                                                       Margin="0,0,0,7"
+                                                       Foreground="White"
+                                                       FontWeight="SemiBold"/>
+                                        </Grid>
+
+                                        <TextBlock Text="{Binding EquipmentId}"
+                                                   HorizontalAlignment="Center"
+                                                   Margin="0,8,0,0"
+                                                   FontSize="11"
+                                                   Foreground="#70807C"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- 设备实时参数 -->
+            <Border Style="{DynamicResource PanelCard}"
+                    Margin="0,0,0,20"
+                    HorizontalAlignment="Stretch">
+
+                <StackPanel HorizontalAlignment="Stretch">
+                    <TextBlock Text="设备实时数据"
+                            FontSize="17"
+                            FontWeight="SemiBold"
+                            Margin="0,0,0,16"/>
+
+                    <DataGrid ItemsSource="{Binding EquipmentData}"
+                            AutoGenerateColumns="False"
+                            IsReadOnly="True"
+                            CanUserAddRows="False"
+                            HeadersVisibility="Column"
+                            ColumnWidth="*"
+                            MinRowHeight="42"
+                            BorderThickness="0"
+                            HorizontalAlignment="Stretch"
+                            HorizontalScrollBarVisibility="Auto"
+                            VerticalScrollBarVisibility="Disabled">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="设备编号"
+                                                Binding="{Binding EquipmentId}"
+                                                MinWidth="120"/>
+
+                            <DataGridTextColumn Header="设备名称"
+                                                Binding="{Binding EquipmentName}"
+                                                MinWidth="140"/>
+
+                            <DataGridTextColumn Header="温度"
+                                                Binding="{Binding Temperature,
+                                                                Mode=OneWay,
+                                                                StringFormat={}{0:F1}℃}"
+                                                MinWidth="80"/>
+
+                            <DataGridTextColumn Header="压力"
+                                                Binding="{Binding Pressure,
+                                                                Mode=OneWay,
+                                                                StringFormat={}{0:F2} MPa}"
+                                                MinWidth="90"/>
+
+                            <DataGridTextColumn Header="电机转速"
+                                                Binding="{Binding MotorSpeed,
+                                                                Mode=OneWay,
+                                                                StringFormat={}{0:F0} rpm}"
+                                                MinWidth="110"/>
+
+                            <DataGridTextColumn Header="电流"
+                                                Binding="{Binding Current,
+                                                                Mode=OneWay,
+                                                                StringFormat={}{0:F1} A}"
+                                                MinWidth="80"/>
+
+                            <DataGridTextColumn Header="电压"
+                                                Binding="{Binding Voltage,
+                                                                Mode=OneWay,
+                                                                StringFormat={}{0:F0} V}"
+                                                MinWidth="80"/>
+
+                            <DataGridTextColumn Header="功率"
+                                                Binding="{Binding Power,
+                                                                Mode=OneWay,
+                                                                StringFormat={}{0:F1} kW}"
+                                                MinWidth="90"/>
+
+                            <DataGridTextColumn Header="设备负载"
+                                                Binding="{Binding Load,
+                                                                Mode=OneWay,
+                                                                StringFormat={}{0:F1}%}"
+                                                MinWidth="90"/>
+
+                            <DataGridTextColumn Header="流量"
+                                                Binding="{Binding Flow,
+                                                                Mode=OneWay,
+                                                                StringFormat={}{0:F1} L/min}"
+                                                MinWidth="110"/>
+
+                            <DataGridTextColumn Header="状态"
+                                                Binding="{Binding Status, Mode=OneWay}"
+                                                MinWidth="80"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+            <!-- 异常告警 -->
+            <Border Style="{DynamicResource PanelCard}"
+                    HorizontalAlignment="Stretch">
+
+                <StackPanel HorizontalAlignment="Stretch">
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="异常告警"
+                                FontSize="17"
+                                FontWeight="SemiBold"/>
+
+                        <TextBlock Grid.Column="1"
+                                Text="红色：一级告警　橙色：二级告警"
+                                Foreground="#70807C"/>
+                    </Grid>
+
+                    <DataGrid ItemsSource="{Binding AlarmRecords}"
+                            AutoGenerateColumns="False"
+                            IsReadOnly="True"
+                            CanUserAddRows="False"
+                            HeadersVisibility="Column"
+                            ColumnWidth="*"
+                            MinRowHeight="42"
+                            BorderThickness="0"
+                            HorizontalAlignment="Stretch"
+                            HorizontalScrollBarVisibility="Auto"
+                            VerticalScrollBarVisibility="Disabled">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="告警编号"
+                                                Binding="{Binding AlarmId}"
+                                                MinWidth="160"/>
+
+                            <DataGridTextColumn Header="设备编号"
+                                                Binding="{Binding EquipmentId}"
+                                                MinWidth="120"/>
+
+                            <DataGridTextColumn Header="设备名称"
+                                                Binding="{Binding EquipmentName}"
+                                                MinWidth="150"/>
+
+                            <DataGridTextColumn Header="告警时间"
+                                                Binding="{Binding AlarmTime,
+                                                                StringFormat=yyyy-MM-dd HH:mm:ss}"
+                                                MinWidth="160"/>
+
+                            <DataGridTextColumn Header="告警类型"
+                                                Binding="{Binding AlarmType}"
+                                                MinWidth="100"/>
+
+                            <DataGridTextColumn Header="告警说明"
+                                                Binding="{Binding AlarmDescription}"
+                                                MinWidth="280"/>
+
+                            <DataGridTextColumn Header="告警等级"
+                                                Binding="{Binding AlarmLevel}"
+                                                MinWidth="90"/>
+
+                            <DataGridTextColumn Header="处理状态"
+                                                Binding="{Binding ProcessStatus}"
+                                                MinWidth="90"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
